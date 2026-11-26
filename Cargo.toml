@@ -1,0 +1,14 @@
+[package]
+name = "bring-browser"
+version = "0.1.0"
+edition = "2021"
+description = "bring: browser-in-ling -- a tiny no_std HTML-subset layout engine, the rendering heart of LingOS's browser, in the lineage of links/lynx"
+license = "LicenseRef-Ling-Harmony-1.0"
+include = ["src/**", "README.md", "LICENSE", "Cargo.toml"]
+
+[dependencies]
+# None, deliberately: the engine must build for x86_64-unknown-none inside
+# ling-kernel and stay auditable end to end.
+
+[lib]
+name = "bring_browser"

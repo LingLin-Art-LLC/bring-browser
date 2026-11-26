@@ -1,0 +1,25 @@
+# CI for bring-browser: a plain Rust crate (also a path dependency of ling/crates/ling-kernel,
+# which builds it no_std into LingOS). No binaries and no lingfu package: it ships inside LingOS.
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --all-targets
+      - run: cargo test
+      - name: cargo package (what a crates.io release would ship)
+        run: cargo package --allow-dirty --no-verify
